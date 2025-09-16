@@ -44,7 +44,8 @@ const BlurText: React.FC<BlurTextProps> = ({
   onAnimationComplete,
   stepDuration = 0.35
 }) => {
-  const elements = animateBy === 'words' ? text.split(' ') : text.split('');
+  // preserve whitespace tokens so we don't inject non-breaking spaces
+  const elements = animateBy === 'words' ? text.split(/(\s+)/) : text.split('');
   const [inView, setInView] = useState(false);
   const ref = useRef<HTMLParagraphElement>(null);
 
@@ -89,31 +90,43 @@ const BlurText: React.FC<BlurTextProps> = ({
   const times = Array.from({ length: stepCount }, (_, i) => (stepCount === 1 ? 0 : i / (stepCount - 1)));
 
   return (
-    <p ref={ref} className={`blur-text ${className} flex flex-wrap`}>
+    <p
+      ref={ref}
+      className={`blur-text ${className} text-justify break-words max-w-full`}
+      style={{
+        textAlign: "justify",
+        // encourage browsers to distribute space between words
+        textJustify: "inter-word" as any,
+        hyphens: "auto",
+        overflowWrap: "break-word",
+        wordBreak: "break-word",
+        whiteSpace: "normal"
+      }}
+    >
       {elements.map((segment, index) => {
+        // if the token is purely whitespace, render it as plain text so browser can adjust spacing
+        if (/^\s+$/.test(segment)) {
+          return <span key={`ws-${index}`}>{segment}</span>;
+        }
+
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
-
-        const spanTransition: Transition = {
-          duration: totalDuration,
-          times,
-          delay: (index * delay) / 1000,
-          ease: easing
-        };
-
         return (
           <motion.span
             key={index}
             initial={fromSnapshot}
             animate={inView ? animateKeyframes : fromSnapshot}
-            transition={spanTransition}
-            onAnimationComplete={index === elements.length - 1 ? onAnimationComplete : undefined}
-            style={{
-              display: 'inline-block',
-              willChange: 'transform, filter, opacity'
+            transition={{
+              duration: totalDuration,
+              delay: (index * (delay / 1000)) * 0.5
             }}
+            style={{
+              display: "inline",
+              willChange: "transform, filter, opacity",
+              whiteSpace: "normal"
+            }}
+            className="whitespace-normal"
           >
-            {segment === ' ' ? '\u00A0' : segment}
-            {animateBy === 'words' && index < elements.length - 1 && '\u00A0'}
+            {segment}
           </motion.span>
         );
       })}

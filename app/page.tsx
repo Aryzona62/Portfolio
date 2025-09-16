@@ -34,7 +34,7 @@ export default function Home() {
               delay={0.3}
               >
               <div className="flex items-center gap-2">
-              <h1 className="text-2xl text-white font-bold"> I'm Ready For Job</h1>
+              <h1 className="text-2xl text-white font-bold"> I'm into</h1>
               <RotatingText 
                 texts={['Computer Network', 'DevOps', 'Cyber Security']}
                 staggerFrom={"last"}

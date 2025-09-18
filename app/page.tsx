@@ -5,9 +5,16 @@ import SplitText from "./components/SplitText/SplitText.tsx";
 import BlurText from "./components/BlurText/BlurText";
 import AnimatedContent from "./components/AnimatedContent/AnimatedContent";
 import DarkVeil from "./components/DarkVeil/DarkVeil";
-
+import GlassIcons from "./components/GlassIcons/GlassIcons";
+import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 
 export default function Home() {
+  const items = [
+    { icon: <FaGithub className="text-xl" />, color: "gray", label: "GitHub", href: "https://github.com/Aryzona62" },
+    { icon: <FaLinkedin className="text-xl" />, color: "blue", label: "LinkedIn", href: "https://www.linkedin.com/in/malvian-fikra-raifa/" },
+    { icon: <FaInstagram className="text-xl" />, color: "pink", label: "Instagram", href: "https://www.instagram.com/mfr62_" },
+  ];
+
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#19222D] text-white">
       <div className="absolute inset-0 pointer-events-none">
@@ -88,6 +95,8 @@ export default function Home() {
                     direction="top"
                     className="text-sm sm:text-base md:text-lg mb-8 text-justify"
                   />
+                    <GlassIcons items={items}  />
+
                 </div>
               </div>
             </div>
